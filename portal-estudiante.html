@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal del Estudiante</title>
+  
+  <!-- Importación de fuentes (puedes cambiarlas por las de tu proyecto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       VARIABLES DE COLOR Y ESTILOS GLOBALES (Adaptados a tus estilos)
+       ========================================================================== */
+    :root {
+      --verde-950: #0a1f1c;
+      --verde-700: #134e4a;
+      --verde-600: #0d9488;
+      --rojo-600: #e11d48;
+      --azul-700: #0369a1;
+      --azul-400: #38bdf8;
+      
+      --blanco: #ffffff;
+      --papel: #fafaf9;
+      --linea: #e7e5e4;
+      --tinta-60: #57534e;
+      --tinta-80: #292524;
+      
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --mono: 'Space Mono', monospace;
+      --radius: 12px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--papel);
+      color: var(--tinta-80);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* Estilos del Blueprint y Contenedores */
+    .blueprint {
+      width: 100%;
+      max-width: 850px;
+      position: relative;
+    }
+
+    .brackets {
+      position: relative;
+      background: var(--blanco);
+      border: 1px solid var(--linea);
+      border-radius: var(--radius);
+      padding: 40px 30px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Esquinas decorativas del contenedor */
+    .brackets::before, .brackets::after,
+    .bk-tr, .bk-bl {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--verde-700);
+    }
+    /* Top Left */
+    .brackets::before { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+    /* Top Right */
+    .bk-tr { top: -2px; right: -2px; border-left: none; border-bottom: none; }
+    /* Bottom Left */
+    .bk-bl { bottom: -2px; left: -2px; border-right: none; border-top: none; }
+    /* Bottom Right */
+    .brackets::after { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+    /* Etiquetas sutiles y textos */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--verde-600);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    /* Campos de Formulario */
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--tinta-80);
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--linea);
+      border-radius: 8px;
+      background-color: var(--papel);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--tinta-80);
+      transition: var(--transition);
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: var(--verde-600);
+      background-color: var(--blanco);
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.1);
+    }
+
+    /* Botones */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      border: none;
+    }
+
+    .button-primary {
+      background-color: var(--verde-700);
+      color: var(--blanco);
+    }
+
+    .button-primary:hover {
+      background-color: var(--verde-950);
+      transform: translateY(-1px);
+    }
+
+    .button-outline {
+      background-color: transparent;
+      border: 1px solid var(--linea);
+      color: var(--tinta-60);
+    }
+
+    .button-outline:hover {
+      background-color: var(--papel);
+      color: var(--tinta-80);
+    }
+
+    /* Cuadrícula de información del Dashboard */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    /* Tarjetas de Información */
+    .value-card {
+      background-color: var(--papel);
+      border: 1px solid var(--linea);
+      border-radius: 8px;
+      padding: 24px;
+      transition: var(--transition);
+    }
+
+    .value-card:hover {
+      border-color: var(--verde-600);
+      transform: translateY(-2px);
+    }
+
+    .value-card span {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--verde-600);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .value-card h3 {
+      font-size: 1.3rem;
+      color: var(--tinta-80);
+      margin: 6px 0 12px 0;
+    }
+
+    /* Tablas de Datos */
+    .table-container {
+      overflow-x: auto;
+      margin-top: 15px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--linea);
+    }
+
+    .data-table th {
+      background-color: rgba(0, 0, 0, 0.02);
+      font-weight: 600;
+      color: var(--tinta-80);
+    }
+
+    /* Animación simple de error */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shake 0.3s ease-in-out;
+      border-color: var(--rojo-600) !important;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="blueprint">
+    <div class="brackets">
+      <!-- Esquinas decorativas -->
+      <span class="bk-tr"></span>
+      <span class="bk-bl"></span>
+
+      <!-- ====================================================================
+         1. PANEL DE LOGIN (Acceso del Estudiante)
+         ==================================================================== -->
+      <div id="login-container">
+        <div style="text-align: center; margin-bottom: 30px;">
+          <span class="eyebrow">Portal Académico</span>
+          <h2 style="font-size: 1.8rem; color: var(--verde-700); margin-top: 10px;">Ingreso de Estudiantes</h2>
+          <p style="color: var(--tinta-60); font-size: 0.9rem; margin-top: 6px;">
+            Ingresa con tu código único y contraseña asignada por el área administrativa.
+          </p>
+        </div>
+
+        <form id="form-login-estudiante" style="max-width: 420px; margin: 0 auto;" onsubmit="manejarLogin(event)">
+          <div>
+            <label for="estudiante-codigo">Código Personal</label>
+            <input type="text" id="estudiante-codigo" placeholder="Ej. ITI-2026-048" required />
+          </div>
+          
+          <div style="margin-top: 18px;">
+            <label for="estudiante-password">Contraseña Administrada</label>
+            <input type="password" id="estudiante-password" placeholder="••••••••" required />
+          </div>
+
+          <div style="margin-top: 28px;">
+            <button type="submit" class="button button-primary" style="width: 100%;">
+              <span>Acceder al Portal</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ====================================================================
+         2. PANEL PRINCIPAL (Dashboard del Estudiante - Oculto por defecto)
+         ==================================================================== -->
+      <div id="panel-dashboard" style="display: none;">
+        
+        <!-- Cabecera del Panel -->
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid var(--linea); padding-bottom: 20px; margin-bottom: 30px; flex-wrap: wrap; gap: 15px;">
+          <div>
+            <span class="eyebrow" id="dash-codigo">CÓDIGO: -</span>
+            <h2 style="font-size: 1.8rem; color: var(--verde-700); margin-top: 4px;" id="dash-nombre">Estudiante</h2>
+            <p style="margin-top: 4px; font-size: 0.95rem; font-weight: 700; color: var(--rojo-600);" id="dash-carrera">Carrera: -</p>
+          </div>
+          <button onclick="cerrarSesion()" class="button button-outline" style="padding: 8px 16px; font-size: 0.85rem;">
+            <span>Cerrar Sesión</span>
+          </button>
+        </div>
+
+        <!-- Rejilla de contenido -->
+        <div class="dashboard-grid">
+          
+          <!-- Mis Cursos -->
+          <div class="value-card">
+            <span>Académico</span>
+            <h3>Mis Cursos</h3>
+            <p style="margin-bottom: 12px; font-size: 0.85rem; color: var(--tinta-60);">Asignaturas inscritas para tu ciclo actual:</p>
+            <ul id="lista-cursos" style="padding-left: 18px; color: var(--tinta-80); font-size: 0.9rem; line-height: 1.6;">
+              <!-- Se carga dinámicamente -->
+            </ul>
+          </div>
+
+          <!-- Horario y Enlace Drive -->
+          <div class="value-card" style="border-color: var(--azul-400);">
+            <span style="color: var(--azul-700);">Planificación</span>
+            <h3 style="color: var(--azul-700);">Horarios de Clase</h3>
+            <p style="margin-bottom: 20px; font-size: 0.85rem; color: var(--tinta-60);">Consulta la distribución de periodos oficial compartida por la administración en Google Drive:</p>
+            <a href="#" id="link-drive" target="_blank" class="button button-primary" style="background-color: var(--azul-700); width: 100%; text-align: center;">
+              <span>Ver Horario en Drive</span>
+            </a>
+          </div>
+
+          <!-- Tareas Pendientes (Ancho Completo) -->
+          <div class="value-card" style="grid-column: 1 / -1;">
+            <span>Actividades</span>
+            <h3>Tareas Asignadas</h3>
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Curso</th>
+                    <th>Asunto / Descripción</th>
+                    <th style="width: 140px;">Fecha Límite</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-tareas">
+                  <!-- Se carga dinámicamente -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ====================================================================
+     LÓGICA JAVASCRIPT
+     ==================================================================== -->
+  <script>
+    // Enlace único de horarios compartido por administración (mismo que usa portal-academico.html)
+    const ENLACE_HORARIO = "https://drive.google.com/drive/folders/1Cm7f38tq3P7QhSYu4x58WTs9HmAASm4E?usp=sharing";
+
+    // Cursos por carrera (debe reflejar el pensum real del instituto)
+    const CURSOS_POR_CARRERA = {
+      'Computación': ['Programación I', 'Sistemas Operativos', 'Matemática'],
+      'Mecánica Automotriz': ['Motores', 'Sistemas de Frenos', 'Electricidad Automotriz'],
+      'Dibujo de Construcción': ['Dibujo Técnico', 'Diseño Arquitectónico', 'Maquetas'],
+      'Electricidad Industrial': ['Instalaciones Eléctricas', 'Máquinas Eléctricas', 'Control Industrial'],
+      'Costura Industrial': ['Confección', 'Patronaje', 'Máquinas Industriales']
+    };
+
+    // Las cuentas de estudiante ya NO están hardcodeadas aquí: se leen de
+    // localStorage bajo la clave 'iti-student-accounts', que es la misma
+    // base de datos que llena el administrador desde panel-administrador.html
+    // (formulario "Activar cuenta de estudiante inscrito"). Así, cualquier
+    // cuenta generada por administración aparece automáticamente aquí.
+    function obtenerCuentas() {
+      return JSON.parse(localStorage.getItem('iti-student-accounts') || '[]');
+    }
+
+    function mostrarDashboard(estudiante) {
+      // Acceso aprobado: Cambiar vistas
+      document.getElementById('login-container').style.display = 'none';
+      document.getElementById('panel-dashboard').style.display = 'block';
+
+      // Guardar la sesión con las mismas claves que usa el resto del sitio
+      // (instituto-tecnico.html / portal-academico.html), para que la sesión
+      // quede consistente si el estudiante navega entre portales.
+      localStorage.setItem('iti-session-role', 'student');
+      localStorage.setItem('iti-session-email', estudiante.email || estudiante.code);
+      localStorage.setItem('iti-student-profile', JSON.stringify(estudiante));
+
+      // Cargar datos en la UI
+      document.getElementById('dash-codigo').innerText = `CÓDIGO: ${estudiante.code}`;
+      document.getElementById('dash-nombre').innerText = estudiante.name;
+      document.getElementById('dash-carrera').innerText = `Carrera: ${estudiante.career} · ${estudiante.grade}`;
+      document.getElementById('link-drive').href = ENLACE_HORARIO;
+
+      // Renderizar Cursos según la carrera real del estudiante
+      const listaCursos = document.getElementById('lista-cursos');
+      listaCursos.innerHTML = '';
+      const cursos = CURSOS_POR_CARRERA[estudiante.career] || [];
+      if (!cursos.length) {
+        listaCursos.innerHTML = '<li>Aún no hay cursos asignados para tu carrera.</li>';
+      } else {
+        cursos.forEach(curso => {
+          const li = document.createElement('li');
+          li.style.marginBottom = '6px';
+          li.innerText = curso;
+          listaCursos.appendChild(li);
+        });
+      }
+
+      // Renderizar Tareas: se leen las publicadas por los docentes desde
+      // portal-academico.html (clave 'iti-tasks'), que es la misma base
+      // de datos de tareas que usa el resto del sistema.
+      const tablaTareas = document.getElementById('tabla-tareas');
+      tablaTareas.innerHTML = '';
+      const tareas = JSON.parse(localStorage.getItem('iti-tasks') || '[]');
+      if (!tareas.length) {
+        tablaTareas.innerHTML = '<tr><td colspan="3">Aún no hay tareas asignadas.</td></tr>';
+      } else {
+        tareas.forEach(tarea => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td style="font-weight: 700; color: var(--verde-700);">${tarea.course || tarea.curso || '—'}</td>
+            <td>${tarea.task || tarea.descripcion || ''}${tarea.comment ? `<br><span style="color:var(--tinta-60); font-size:.85rem;">Comentario: ${tarea.comment}</span>` : ''}</td>
+            <td style="font-family: var(--mono); color: var(--rojo-600); font-weight: 600;">${tarea.entrega || 'Ver curso'}</td>
+          `;
+          tablaTareas.appendChild(tr);
+        });
+      }
+    }
+
+    function manejarLogin(event) {
+      event.preventDefault();
+
+      const codigoInput = document.getElementById('estudiante-codigo');
+      const passwordInput = document.getElementById('estudiante-password');
+
+      const codigoVal = codigoInput.value.trim().toUpperCase();
+      const passwordVal = passwordInput.value;
+
+      // Buscar si el estudiante existe en las cuentas generadas por administración
+      const cuentas = obtenerCuentas();
+      const estudiante = cuentas.find(c => c.code === codigoVal && c.password === passwordVal);
+
+      if (estudiante) {
+        mostrarDashboard(estudiante);
+      } else {
+        // Acceso denegado: Efecto de error en el input
+        codigoInput.classList.add('shake');
+        passwordInput.classList.add('shake');
+
+        alert("Código o contraseña inválidos. Asegúrate de ingresar el código entregado por administración.");
+
+        setTimeout(() => {
+          codigoInput.classList.remove('shake');
+          passwordInput.classList.remove('shake');
+        }, 400);
+      }
+    }
+
+    function cerrarSesion() {
+      // Limpiar formulario, sesión y resetear interfaz
+      document.getElementById('form-login-estudiante').reset();
+      document.getElementById('panel-dashboard').style.display = 'none';
+      document.getElementById('login-container').style.display = 'block';
+      localStorage.removeItem('iti-session-role');
+      localStorage.removeItem('iti-session-email');
+      localStorage.removeItem('iti-student-profile');
+    }
+
+    // Si ya existe una sesión activa de estudiante (p. ej. porque inició
+    // sesión desde instituto-tecnico.html), el panel se carga automáticamente.
+    document.addEventListener('DOMContentLoaded', () => {
+      const rol = localStorage.getItem('iti-session-role');
+      const perfil = JSON.parse(localStorage.getItem('iti-student-profile') || 'null');
+      if (rol === 'student' && perfil) {
+        mostrarDashboard(perfil);
+      }
+    });
+  </script>
+</body>
+</html>
